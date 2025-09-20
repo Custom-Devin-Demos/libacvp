@@ -1403,7 +1403,10 @@ static ACVP_RESULT acvp_aes_output_tc(ACVP_CTX *ctx,
                 free(tmp);
                 return ACVP_SUCCESS;
             } else {
-                json_object_set_boolean(tc_rsp, "testPassed", 1);
+                /* AES-CCM successful operations should not include testPassed per updated ACVP spec */
+                if (stc->cipher != ACVP_AES_CCM) {
+                    json_object_set_boolean(tc_rsp, "testPassed", 1);
+                }
             }
         }
 
